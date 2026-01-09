@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nội dung chi tiết về bộ manga Kaoru Hana wa Rin to Saku">
+    <link rel="icon" type="image/jpg" href="kaochan.jpg">
+    <title>Nội dung - Kaoru Hana wa Rin to Saku</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f5ff;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header và Navigation */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            box-shadow: 0 4px 20px rgba(106, 17, 203, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo a {
+            text-decoration: none;
+        }
+        
+        .logo h1 {
+            font-size: 24px;
+            color: white;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: #ffd6e7;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffd6e7;
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        nav a.active {
+            color: #ffd6e7;
+        }
+        
+        nav a.active::after {
+            width: 100%;
+        }
+        
+        /* Thanh tìm kiếm - ĐÃ SỬA */
+        .search-container {
+            display: flex;
+            align-items: center;
+            width: 320px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 30px 0 0 30px;
+            font-size: 15px;
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .search-box:focus {
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(255, 214, 231, 0.5);
+        }
+        
+        .search-button {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            color: #6a11cb;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .search-button:hover {
+            background: linear-gradient(to right, #ff7b81, #f8c0b0);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Kết quả tìm kiếm dropdown */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin-top: 10px;
+            z-index: 1000;
+            display: none;
+            max-height: 400px;
+            overflow-y: auto;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .search-results.show {
+            display: block;
+        }
+        
+        .result-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        
+        .result-item:hover {
+            background-color: #f9f5ff;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-item h4 {
+            color: #6a11cb;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .result-item p {
+            color: #666;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .search-loading {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(106, 17, 203, 0.1);
+            border-left-color: #6a11cb;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 20px 0 10px;
+            margin-bottom: 20px;
+        }
+        
+        .breadcrumb a {
+            color: #6a11cb;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover {
+            color: #ff6b9d;
+            text-decoration: underline;
+        }
+        
+        .breadcrumb span {
+            color: #666;
+        }
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 30px 0 60px;
+        }
+        
+        .content-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #fad0c4 0%, #ffd1ff 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+        
+        .content-header h1 {
+            font-size: 42px;
+            color: #6a11cb;
+            margin-bottom: 15px;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-header p {
+            font-size: 18px;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        @media (max-width: 992px) {
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .story-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #444;
+        }
+        
+        .story-text p {
+            margin-bottom: 25px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            color: #ff6b9d;
+            font-weight: 700;
+            background-color: rgba(255, 107, 157, 0.1);
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        
+        .story-image {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(106, 17, 203, 0.2);
+            height: fit-content;
+            border: 8px solid white;
+        }
+        
+        .story-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .story-image:hover img {
+            transform: scale(1.03);
+        }
+        
+        /* Characters Section */
+        .characters-section {
+            margin-top: 60px;
+        }
+        
+        .section-title {
+            color: #6a11cb;
+            font-size: 36px;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffd6e7;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background-color: #2575fc;
+        }
+        
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .character-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s;
+            border-top: 5px solid #6a11cb;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(106, 17, 203, 0.2);
+        }
+        
+        .character-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .character-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .character-card:hover .character-image img {
+            transform: scale(1.1);
+        }
+        
+        .character-info {
+            padding: 25px;
+        }
+        
+        .character-info h3 {
+            color: #6a11cb;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .character-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Key Points Section */
+        .key-points {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 60px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #2575fc;
+        }
+        
+        .key-points h2 {
+            color: #2575fc;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+        
+        .points-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .point-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        
+        .point-icon {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .point-content h3 {
+            color: #6a11cb;
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+        
+        .point-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 2px solid #eee;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(106, 17, 203, 0.4);
+            background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+        }
+        
+        .nav-btn.prev::before {
+            content: "←";
+        }
+        
+        .nav-btn.next::after {
+            content: "→";
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 60px;
+            border-top: 5px solid #6a11cb;
+        }
+        
+        .copyright {
+            font-size: 15px;
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .search-container {
+                width: 100%;
+                max-width: 500px;
+                order: 3;
+                margin-top: 10px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .content-header h1 {
+                font-size: 32px;
+            }
+            
+            .content-header p {
+                font-size: 16px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .key-points {
+                padding: 25px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-btn {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header với Navigation -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Kaoru Hana wa Rin to Saku</h1>
+                    </a>
+                </div>
+                
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="noidung.html" class="active">Nội dung</a></li>
+                        <li><a href="nhanvat.html">Nhân vật</a></li>
+                        <li><a href="quatrinhsanxuat.html">Sản xuất</a></li>
+                        <li><a href="truyenthong.html">Truyền thông</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="search-container">
+                    <input type="text" class="search-box" id="searchInput" placeholder="Tìm kiếm nội dung...">
+                    <button class="search-button" id="searchButton">Tìm</button>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Breadcrumb -->
+    <div class="container">
+        <div class="breadcrumb">
+            <a href="index.html">Trang chủ</a> / <span>Nội dung</span>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="container">
+        <div class="content-header">
+            <h1>Nội Dung Tác Phẩm</h1>
+            <p>Tóm tắt chi tiết cốt truyện của bộ manga lãng mạn nổi tiếng "Kaoru Hana wa Rin to Saku"</p>
+        </div>
+        
+        <div class="story-content">
+            <div class="story-text">
+                <p><span class="highlight">Trường Trung học Phổ thông Chidori và Trường Trung học Phổ thông Nữ sinh Kikyō</span> nằm liền kề nhau với danh tiếng đối lập. Trường Chidori tiếp nhận nhiều học sinh nghịch ngợm đến từ các gia đình lao động, trong khi Kikyō chỉ nhận nữ sinh có học lực tốt và xuất thân từ tầng lớp trên. Hai trường duy trì mối quan hệ cạnh tranh kéo dài.</p>
+                
+                <p>Học sinh Kikyō thường coi thường Chidori, khiến học sinh Chidori hạn chế tiếp xúc hoặc tham gia các hoạt động liên quan đến Kikyō. <span class="highlight">Tsumugi Rintarō</span>, học sinh trường Chidori, gặp <span class="highlight">Waguri Kaoruko</span> khi cô đến mua sắm tại tiệm bánh của gia đình cậu.</p>
+                
+                <p>Sau khi can thiệp và giúp cô thoát khỏi một vụ quấy rối, Rintarō nhận được lời cảm ơn chân thành từ Kaoruko. Cậu bắt đầu suy nghĩ về cô và mong có cơ hội gặp lại. Không lâu sau, cậu phát hiện Kaoruko theo học tại trường Kikyō.</p>
+                
+                <p>Từ đó, cả hai dần tìm hiểu về nhau và xây dựng một mối quan hệ thân thiết, bất chấp khoảng cách giữa hai ngôi trường. Câu chuyện khám phá những thử thách mà họ phải đối mặt khi vượt qua định kiến xã hội và sự khác biệt về địa vị để đến với nhau.</p>
+            </div>
+            
+            <div class="story-image">
+                <img src="https://i.pinimg.com/736x/d7/0f/07/d70f07cf12a1a97a33cb1bd67b9b6f16.jpg" alt="Cảnh trong manga Kaoru Hana wa Rin to Saku">
+            </div>
+        </div>
+        
+        <!-- Characters Section -->
+        <section class="characters-section">
+            <h2 class="section-title">Nhân Vật Chính</h2>
+            
+            <div class="characters-grid">
+                <div class="character-card">
+                    <div class="character-image">
+                        <img src="rintaro.jpg" alt="Tsumugi Rintarō">
+                    </div>
+                    <div class="character-info">
+                        <h3>Tsumugi Rintarō</h3>
+                        <p>Nam sinh trường Chidori, làm việc tại tiệm bánh gia đình. Tính cách trầm lặng nhưng có trái tim ấm áp và tinh tế.</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-image">
+                        <img src="https://i.pinimg.com/736x/77/f9/63/77f963fda56ee489a53fbe01daecd53a.jpg" alt="Waguri Kaoruko">
+                    </div>
+                    <div class="character-info">
+                        <h3>Waguri Kaoruko</h3>
+                        <p>Nữ sinh trường Kikyō, thông minh, xinh đẹp và tốt bụng. Cô không để ý đến định kiến xã hội và luôn đối xử chân thành với mọi người.</p>
+                    </div>
+                </div>
+                
+                <div class="character-card">
+                    <div class="character-image">
+                        <img src="tải xuống.png" alt="Bối cảnh trường học">
+                    </div>
+                    <div class="character-info">
+                        <h3>Trường Chidori & Kikyō</h3>
+                        <p>Hai ngôi trường với định kiến xã hội sâu sắc, tạo nên rào cản chính trong mối quan hệ của Rintarō và Kaoruko.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Key Points Section -->
+        <section class="key-points">
+            <h2>Điểm Nhấn Trong Cốt Truyện</h2>
+            
+            <div class="points-grid">
+                <div class="point-item">
+                    <div class="point-icon">1</div>
+                    <div class="point-content">
+                        <h3>Cuộc gặp gỡ định mệnh</h3>
+                        <p>Rintarō và Kaoruko gặp nhau tại tiệm bánh, nơi cậu đã giúp cô thoát khỏi tình huống khó xử.</p>
+                    </div>
+                </div>
+                
+                <div class="point-item">
+                    <div class="point-icon">2</div>
+                    <div class="point-content">
+                        <h3>Khám phá bí mật</h3>
+                        <p>Rintarō phát hiện ra Kaoruko là học sinh trường Kikyō, ngôi trường đối địch với trường của cậu.</p>
+                    </div>
+                </div>
+                
+                <div class="point-item">
+                    <div class="point-icon">3</div>
+                    <div class="point-content">
+                        <h3>Vượt qua định kiến</h3>
+                        <p>Cả hai phải đối mặt với định kiến từ bạn bè và xã hội khi duy trì mối quan hệ của mình.</p>
+                    </div>
+                </div>
+                
+                <div class="point-item">
+                    <div class="point-icon">4</div>
+                    <div class="point-content">
+                        <h3>Phát triển tình cảm</h3>
+                        <p>Từ tình bạn đặc biệt, cả hai dần nhận ra và thừa nhận tình cảm dành cho nhau.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <a href="index.html" class="nav-btn prev">Quay lại Trang chủ</a>
+            <a href="nhanvat.html" class="nav-btn next">Xem Nhân vật</a>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="copyright">© 2023 Kaoru Hana wa Rin to Saku Fan Page. Tất cả các quyền được bảo lưu.</p>
+            <p class="copyright">Trang web này chỉ phục vụ mục đích fan và học tập, không phải trang chính thức.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Dữ liệu tìm kiếm cho trang nội dung
+        const searchData = [
+            { 
+                title: "Trường Chidori", 
+                description: "Trường công lập dành cho nam sinh, nổi tiếng với học sinh cá tính",
+                keywords: ["trường Chidori", "trường học", "học đường", "nam sinh", "công lập"],
+                url: "#"
+            },
+            { 
+                title: "Trường Kikyō", 
+                description: "Trường nữ sinh danh giá với tiêu chuẩn học thuật cao",
+                keywords: ["trường Kikyō", "trường nữ sinh", "danh giá", "học thuật", "nữ sinh"],
+                url: "#"
+            },
+            { 
+                title: "Tsumugi Rintarō", 
+                description: "Nam chính của truyện, học sinh trường Chidori",
+                keywords: ["Tsumugi Rintarō", "Rintarō", "nam chính", "nhân vật", "học sinh"],
+                url: "nhanvat.html"
+            },
+            { 
+                title: "Waguri Kaoruko", 
+                description: "Nữ chính của truyện, học sinh trường Kikyō",
+                keywords: ["Waguri Kaoruko", "Kaoruko", "nữ chính", "nhân vật", "học sinh"],
+                url: "nhanvat.html"
+            },
+            { 
+                title: "Tiệm bánh gia đình", 
+                description: "Nơi Rintarō làm việc và là địa điểm gặp gỡ đầu tiên",
+                keywords: ["tiệm bánh", "gia đình", "công việc", "gặp gỡ", "địa điểm"],
+                url: "#"
+            },
+            { 
+                title: "Định kiến xã hội", 
+                description: "Rào cản chính trong mối quan hệ của hai nhân vật chính",
+                keywords: ["định kiến", "xã hội", "rào cản", "khó khăn", "thử thách"],
+                url: "#"
+            },
+            { 
+                title: "Mối quan hệ cạnh tranh", 
+                description: "Quan hệ đối địch giữa hai trường Chidori và Kikyō",
+                keywords: ["cạnh tranh", "đối địch", "quan hệ", "trường học", "mâu thuẫn"],
+                url: "#"
+            },
+            { 
+                title: "Cuộc gặp gỡ định mệnh", 
+                description: "Lần đầu tiên Rintarō và Kaoruko gặp nhau",
+                keywords: ["gặp gỡ", "định mệnh", "lần đầu", "tiệm bánh", "quen biết"],
+                url: "#"
+            },
+            { 
+                title: "Vụ quấy rối", 
+                description: "Sự kiện Rintarō giúp Kaoruko thoát khỏi tình huống khó xử",
+                keywords: ["quấy rối", "giúp đỡ", "sự kiện", "can thiệp", "bảo vệ"],
+                url: "#"
+            },
+            { 
+                title: "Tình cảm phát triển", 
+                description: "Quá trình từ tình bạn trở thành tình yêu của hai nhân vật",
+                keywords: ["tình cảm", "phát triển", "tình yêu", "tình bạn", "cảm xúc"],
+                url: "#"
+            }
+        ];
+        
+        // Lấy các phần tử DOM
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchResults = document.getElementById('searchResults');
+        
+        // Biến để kiểm soát timeout
+        let searchTimeout;
+        
+        // Hàm hiển thị kết quả tìm kiếm
+        function displaySearchResults(results) {
+            searchResults.innerHTML = '';
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">Không tìm thấy kết quả phù hợp</div>';
+                return;
+            }
+            
+            results.forEach(result => {
+                const resultItem = document.createElement('div');
+                resultItem.className = 'result-item';
+                resultItem.innerHTML = `
+                    <h4>${result.title}</h4>
+                    <p>${result.description}</p>
+                `;
+                
+                // Thêm sự kiện click để chuyển hướng
+                resultItem.addEventListener('click', function() {
+                    if (result.url) {
+                        if (result.url.startsWith('#')) {
+                            // Cuộn đến phần tương ứng trong trang
+                            const element = document.querySelector(result.url);
+                            if (element) {
+                                element.scrollIntoView({ behavior: 'smooth' });
+                                searchResults.classList.remove('show');
+                            }
+                        } else {
+                            // Chuyển đến trang khác
+                            window.location.href = result.url;
+                        }
+                    }
+                });
+                
+                searchResults.appendChild(resultItem);
+            });
+        }
+        
+        // Hàm hiển thị loading
+        function showLoading() {
+            searchResults.innerHTML = `
+                <div class="search-loading">
+                    <div class="spinner"></div>
+                    <p>Đang tìm kiếm...</p>
+                </div>
+            `;
+        }
+        
+        // Hàm tìm kiếm chính
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            // Ẩn kết quả nếu không có từ khóa
+            if (!query) {
+                searchResults.classList.remove('show');
+                return;
+            }
+            
+            // Hiển thị loading
+            showLoading();
+            searchResults.classList.add('show');
+            
+            // Giả lập thời gian tìm kiếm
+            setTimeout(() => {
+                const results = searchData.filter(item => {
+                    // Kiểm tra tiêu đề
+                    if (item.title.toLowerCase().includes(query)) return true;
+                    
+                    // Kiểm tra mô tả
+                    if (item.description.toLowerCase().includes(query)) return true;
+                    
+                    // Kiểm tra từ khóa
+                    for (let keyword of item.keywords) {
+                        if (keyword.toLowerCase().includes(query)) return true;
+                    }
+                    
+                    return false;
+                });
+                
+                // Hiển thị kết quả
+                displaySearchResults(results);
+            }, 300);
+        }
+        
+        // Sự kiện khi nhấn nút tìm kiếm
+        searchButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            performSearch();
+        });
+        
+        // Sự kiện khi nhấn Enter trong ô tìm kiếm
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                performSearch();
+            }
+        });
+        
+        // Tìm kiếm tự động khi nhập (debounce)
+        searchInput.addEventListener('input', function() {
+            clearTimeout(searchTimeout);
+            
+            const query = this.value.trim();
+            if (query.length >= 2) {
+                searchTimeout = setTimeout(performSearch, 500);
+            } else if (query.length === 0) {
+                searchResults.classList.remove('show');
+            }
+        });
+        
+        // Đóng kết quả tìm kiếm khi click ra ngoài
+        document.addEventListener('click', function(event) {
+            if (!searchContainer.contains(event.target)) {
+                searchResults.classList.remove('show');
+            }
+        });
+        
+        // Giữ kết quả tìm kiếm khi click vào ô input
+        searchInput.addEventListener('click', function() {
+            if (this.value.trim().length >= 2 && searchResults.children.length > 0) {
+                searchResults.classList.add('show');
+            }
+        });
+        
+        // Lấy tham chiếu đến container tìm kiếm
+        const searchContainer = document.querySelector('.search-container');
+        
+        // Thêm hiệu ứng cho breadcrumb
+        document.addEventListener('DOMContentLoaded', function() {
+            // Thêm hiệu ứng cho hình ảnh khi cuộn
+            const storyImage = document.querySelector('.story-image img');
+            
+            window.addEventListener('scroll', function() {
+                const scrollPosition = window.scrollY;
+                const imagePosition = storyImage.getBoundingClientRect().top + window.scrollY;
+                
+                if (scrollPosition > imagePosition - window.innerHeight + 100) {
+                    storyImage.style.transform = 'scale(1.02)';
+                    storyImage.style.transition = 'transform 0.5s ease';
+                }
+            });
+            
+            // Thêm hiệu ứng hover cho các card nhân vật
+            const characterCards = document.querySelectorAll('.character-card');
+            
+            characterCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Thêm hiệu ứng click cho các nút điều hướng
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Thêm hiệu ứng nhấn
+                    this.style.transform = 'translateY(-2px)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-5px)';
+                    }, 150);
+                });
+            });
+        });
+        
+        // Khởi tạo tìm kiếm nếu có query trong URL
+        window.addEventListener('load', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const searchQuery = urlParams.get('q');
+            
+            if (searchQuery) {
+                searchInput.value = searchQuery;
+                // Thực hiện tìm kiếm sau 1 giây
+                setTimeout(performSearch, 1000);
+            }
+        });
+    </script>
+</body>
+</html>
